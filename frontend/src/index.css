@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-orange: #ff6900;
+  --color-brand-orange-dark: #ed5c00;
+
+  --color-brand-dark: #242632;
+  --color-brand-text: #171923;
+
+  --color-brand-muted: #707584;
+  --color-brand-border: #e9eaf0;
+
+  --color-brand-background: #ffffff;
+  --color-brand-surface: #f5f5fa;
+
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-brand-text);
+  background: var(--color-brand-background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: #ff6900;
+  color: #ffffff;
+}
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  color-scheme: dark;
+  --color-brand-dark: #f3f4f6;
+  --color-brand-text: #e5e7eb;
+  --color-brand-muted: #a1a1aa;
+  --color-brand-border: #3f3f46;
+  --color-brand-background: #18181b;
+  --color-brand-surface: #27272a;
+}
+
+.dark body {
+  background: var(--color-brand-background);
+  color: var(--color-brand-text);
+}
+
+.dark .bg-white {
+  background-color: var(--color-brand-background);
+}
+
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-gray-600 {
+  color: var(--color-brand-text);
+}
+
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+  border-color: var(--color-brand-border);
+}
+
+/* Keep the page layout stable when a menu or account panel is opened. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Application-wide dark theme. These rules also cover components that use
+   fixed neutral colors instead of the shared brand color utilities. */
+.dark body,
+.dark #root {
+  background-color: var(--color-brand-background);
+  color: var(--color-brand-text);
+}
+
+.dark main,
+.dark .bg-white,
+.dark [class~="bg-white"],
+.dark [class*="bg-[#ffffff]"],
+.dark [class*="bg-[#fff"] {
+  background-color: var(--color-brand-background) !important;
+}
+
+.dark [class*="bg-[#f0f2f5]"],
+.dark [class*="bg-[#f5f5fa]"],
+.dark [class*="bg-[#f8fafc]"],
+.dark [class*="bg-gray-50"],
+.dark [class*="bg-gray-100"] {
+  background-color: var(--color-brand-surface) !important;
+}
+
+.dark [class*="text-[#1c1e21]"],
+.dark [class*="text-[#242632]"],
+.dark [class*="text-gray-900"],
+.dark [class*="text-gray-800"],
+.dark [class*="text-gray-700"] {
+  color: var(--color-brand-text) !important;
+}
+
+.dark [class*="text-[#606770]"],
+.dark [class*="text-[#65676b]"],
+.dark [class*="text-gray-600"],
+.dark [class*="text-gray-500"] {
+  color: var(--color-brand-muted) !important;
+}
+
+.dark [class*="border-[#dddfe2]"],
+.dark [class*="border-[#e4e6eb]"],
+.dark [class*="border-gray-100"],
+.dark [class*="border-gray-200"],
+.dark [class*="border-gray-300"] {
+  border-color: var(--color-brand-border) !important;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  color: var(--color-brand-text);
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--color-brand-muted);
+  opacity: 1;
+}
+
+.dark [class*="shadow-"] {
+  --tw-shadow-color: rgb(0 0 0 / 45%);
+}

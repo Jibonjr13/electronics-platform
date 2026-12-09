@@ -1,0 +1,2 @@
+ALTER TABLE users
+    ADD COLUMN totp_last_used_step BIGINT NULL;
