@@ -120,12 +120,12 @@ function ShoppingChatbot() {
                     type="button"
                     aria-label="Close chatbot"
                     onClick={() => setOpen(false)}
-                    className="fixed inset-0 z-69 cursor-default bg-transparent"
+                    className="fixed inset-0 z-1300 cursor-default bg-transparent"
                 />
             )}
 
             {/* Chatbot wrapper */}
-            <div className="fixed bottom-20 right-4 z-70 md:bottom-5 md:right-5">
+            <div className="fixed bottom-20 right-4 z-1299 md:bottom-5 md:right-5">
                 {open && (
                     <section
                         aria-label="AI shopping assistant"
