@@ -290,7 +290,7 @@ export default function MarketplacePage() {
   const showHomeChrome = !listingId && tab === 'home';
 
   return (
-    <div className="min-h-[calc(100dvh-4.75rem)] bg-[#f6f7fb] text-[#111827]">
+    <div className="marketplace-page min-h-[calc(100dvh-4.75rem)] bg-[#f6f7fb] text-[#111827]">
       <div className="mx-auto flex max-w-400 gap-0 lg:gap-8 lg:px-6">
         <aside className="sticky top-19 hidden h-[calc(100dvh-5rem)] w-60 shrink-0 self-start overflow-y-auto py-6 lg:block">{sidebar}</aside>
 

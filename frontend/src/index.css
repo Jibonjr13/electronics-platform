@@ -167,3 +167,153 @@ html {
 .dark [class*="shadow-"] {
   --tw-shadow-color: rgb(0 0 0 / 45%);
 }
+
+/* Marketplace theme: keep the entire marketplace surface in sync with the
+   account theme. Marketplace components use a few fixed palette utilities,
+   so these scoped tokens translate those surfaces without changing other pages. */
+.marketplace-page {
+  --marketplace-page: #f6f7fb;
+  --marketplace-surface: #ffffff;
+  --marketplace-surface-muted: #f3f4f6;
+  --marketplace-surface-soft: #eceff4;
+  --marketplace-text: #111827;
+  --marketplace-text-secondary: #374151;
+  --marketplace-muted: #6b7280;
+  --marketplace-border: #e1e4ec;
+  --marketplace-border-soft: #e8eaf0;
+}
+
+.dark .marketplace-page {
+  color-scheme: dark;
+  --marketplace-page: #111318;
+  --marketplace-surface: #1b1e25;
+  --marketplace-surface-muted: #252a33;
+  --marketplace-surface-soft: #303743;
+  --marketplace-text: #f3f4f6;
+  --marketplace-text-secondary: #d1d5db;
+  --marketplace-muted: #a1a1aa;
+  --marketplace-border: #383f4b;
+  --marketplace-border-soft: #303743;
+  background-color: var(--marketplace-page) !important;
+  color: var(--marketplace-text) !important;
+}
+
+.dark .marketplace-page > .mx-auto > main {
+  background-color: transparent !important;
+}
+
+.dark .marketplace-page [class~="bg-white"],
+.dark .marketplace-page [class*="bg-[#ffffff]"],
+.dark .marketplace-page [class*="bg-[#fff]"] {
+  background-color: var(--marketplace-surface) !important;
+}
+
+.dark .marketplace-page [class*="bg-[#f6f7fb]"],
+.dark .marketplace-page [class*="bg-[#f7f8fa]"],
+.dark .marketplace-page [class*="bg-[#f9fafb]"] {
+  background-color: var(--marketplace-page) !important;
+}
+
+.dark .marketplace-page [class*="bg-[#d9d9dd]"],
+.dark .marketplace-page [class*="bg-[#e4e6eb]"],
+.dark .marketplace-page [class*="bg-[#e5e7eb]"],
+.dark .marketplace-page [class*="bg-[#eef0f5]"],
+.dark .marketplace-page [class*="bg-[#f5f7fa]"],
+.dark .marketplace-page [class*="bg-[#f3f4f6]"],
+.dark .marketplace-page [class*="bg-[#f0f2f5]"],
+.dark .marketplace-page [class*="bg-[#f1f2f3]"],
+.dark .marketplace-page [class*="bg-[#f1f2f6]"],
+.dark .marketplace-page [class*="bg-[#eceff4]"],
+.dark .marketplace-page [class*="bg-[#e8edf0]"],
+.dark .marketplace-page [class*="bg-[#e5e5e8]"] {
+  background-color: var(--marketplace-surface-muted) !important;
+}
+
+.dark .marketplace-page [class*="bg-[#fff1e6]"],
+.dark .marketplace-page [class*="bg-[#fdebd9]"],
+.dark .marketplace-page [class*="bg-[#fff7f0]"] {
+  background-color: #38271f !important;
+}
+
+.dark .marketplace-page [class*="bg-[#eaf3ff]"] {
+  background-color: #1d3048 !important;
+}
+
+.dark .marketplace-page [class*="text-[#111827]"],
+.dark .marketplace-page [class*="text-[#1f2937]"],
+.dark .marketplace-page [class*="text-[#202124]"],
+.dark .marketplace-page [class*="text-[#1c1e21]"],
+.dark .marketplace-page [class*="text-[#343a40]"],
+.dark .marketplace-page [class*="text-[#374151]"],
+.dark .marketplace-page [class*="text-[#4b5563]"] {
+  color: var(--marketplace-text) !important;
+}
+
+.dark .marketplace-page [class*="text-[#65676b]"],
+.dark .marketplace-page [class*="text-[#6b7280]"],
+.dark .marketplace-page [class*="text-[#9ca3af]"],
+.dark .marketplace-page [class*="text-[#9aa3b2]"],
+.dark .marketplace-page [class*="text-[#aab0ba]"] {
+  color: var(--marketplace-muted) !important;
+}
+
+.dark .marketplace-page [class*="border-[#111827]"],
+.dark .marketplace-page [class*="border-[#d1d5db]"],
+.dark .marketplace-page [class*="border-[#ccd0d5]"],
+.dark .marketplace-page [class*="border-[#e1e4ec]"],
+.dark .marketplace-page [class*="border-[#e4e6eb]"],
+.dark .marketplace-page [class*="border-[#e5e7eb]"],
+.dark .marketplace-page [class*="border-[#e8eaf0]"],
+.dark .marketplace-page [class*="border-[#eef0f4]"] {
+  border-color: var(--marketplace-border) !important;
+}
+
+.dark .marketplace-page input:not([type="file"]),
+.dark .marketplace-page textarea,
+.dark .marketplace-page select {
+  background-color: var(--marketplace-surface) !important;
+  color: var(--marketplace-text) !important;
+  border-color: var(--marketplace-border) !important;
+}
+
+.dark .marketplace-page input::placeholder,
+.dark .marketplace-page textarea::placeholder {
+  color: var(--marketplace-muted) !important;
+  opacity: 1;
+}
+
+.dark .marketplace-page [class*="hover:bg-[#d9d9dd]"]:hover,
+.dark .marketplace-page [class*="hover:bg-[#f3f4f6]"]:hover,
+.dark .marketplace-page [class*="hover:bg-[#f0f2f5]"]:hover,
+.dark .marketplace-page [class*="hover:bg-[#e5e7eb]"]:hover,
+.dark .marketplace-page [class*="hover:bg-[#f1f2f3]"]:hover,
+.dark .marketplace-page [class*="hover:bg-[#f5f7fa]"]:hover,
+.dark .marketplace-page [class*="hover:bg-[#eef0f5]"]:hover,
+.dark .marketplace-page [class*="hover:bg-[#f9fafb]"]:hover {
+  background-color: var(--marketplace-surface-soft) !important;
+}
+
+.dark .marketplace-page [class*="bg-white/90"] { background-color: rgb(27 30 37 / 92%) !important; }
+
+.dark .marketplace-page [class*="hover:bg-[#fff1e6]"]:hover,
+.dark .marketplace-page [class*="hover:bg-[#ffe4cf]"]:hover {
+  background-color: #493126 !important;
+}
+
+.dark .marketplace-page [class*="bg-amber-50"] { background-color: #3b2e18 !important; }
+.dark .marketplace-page [class*="text-amber-700"] { color: #fbbf24 !important; }
+.dark .marketplace-page [class*="bg-sky-50"] { background-color: #172f43 !important; }
+.dark .marketplace-page [class*="text-sky-700"] { color: #7dd3fc !important; }
+.dark .marketplace-page [class*="bg-green-50"],
+.dark .marketplace-page [class*="bg-green-100"] { background-color: #173326 !important; }
+.dark .marketplace-page [class*="text-green-700"],
+.dark .marketplace-page [class*="text-[#166534]"] { color: #86efac !important; }
+.dark .marketplace-page [class*="bg-red-50"] { background-color: #3b2024 !important; }
+.dark .marketplace-page [class*="text-red-600"] { color: #fca5a5 !important; }
+.dark .marketplace-page [class*="bg-slate-100"] { background-color: #303743 !important; }
+.dark .marketplace-page [class*="text-slate-600"] { color: #cbd5e1 !important; }
+
+.dark .marketplace-page [class*="shadow-"] {
+  --tw-shadow-color: rgb(0 0 0 / 55%);
+}
+
