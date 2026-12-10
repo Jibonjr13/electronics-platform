@@ -37,13 +37,34 @@ function ShoppingChatbot() {
     const [error, setError] = useState('');
 
     const bottomRef = useRef(null);
+    const messageInputRef = useRef(null);
 
+    // Scroll to the latest message.
     useEffect(() => {
-        bottomRef.current?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'end',
-        });
+        if (open) {
+            bottomRef.current?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'end',
+            });
+        }
     }, [messages, open]);
+
+    // Close chatbot with Escape key.
+    useEffect(() => {
+        if (!open) return;
+
+        const handleEscape = (event) => {
+            if (event.key === 'Escape') {
+                setOpen(false);
+            }
+        };
+
+        window.addEventListener('keydown', handleEscape);
+
+        return () => {
+            window.removeEventListener('keydown', handleEscape);
+        };
+    }, [open]);
 
     const sendMessage = async (text = message, options = {}) => {
         const content = text.trim();
@@ -51,6 +72,12 @@ function ShoppingChatbot() {
         if (!content || loading) return;
 
         setError('');
+
+        // Keep the current conversation history.
+        const history = messages.slice(-8).map((item) => ({
+            role: item.role,
+            content: item.text,
+        }));
 
         setMessages((current) => [
             ...current,
@@ -68,10 +95,7 @@ function ShoppingChatbot() {
                 message: content,
                 orderNumber: options.orderNumber || null,
                 requestHandoff: Boolean(options.handoff),
-                history: messages.slice(-8).map((item) => ({
-                    role: item.role,
-                    content: item.text,
-                })),
+                history,
             });
 
             setMessages((current) => [
@@ -102,7 +126,7 @@ function ShoppingChatbot() {
     };
 
     const lookupOrder = () => {
-        if (!orderNumber.trim()) return;
+        if (!orderNumber.trim() || loading || !isCustomer) return;
 
         sendMessage(
             `Please check the status of my order ${orderNumber.trim()}.`,
@@ -120,17 +144,19 @@ function ShoppingChatbot() {
                     type="button"
                     aria-label="Close chatbot"
                     onClick={() => setOpen(false)}
-                    className="fixed inset-0 z-1300 cursor-default bg-transparent"
+                    className="fixed inset-0 z-1298 cursor-default bg-transparent"
                 />
             )}
 
-            {/* Chatbot wrapper */}
+            {/* Chatbot wrapper: stays above the backdrop */}
             <div className="fixed bottom-20 right-4 z-1299 md:bottom-5 md:right-5">
                 {open && (
                     <section
                         aria-label="AI shopping assistant"
+                        aria-live="polite"
                         className="mb-3 flex h-[min(650px,calc(100dvh-170px))] w-[min(390px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-brand-border bg-white shadow-2xl md:h-[min(650px,calc(100vh-110px))]"
                     >
+                        {/* Header */}
                         <header className="flex items-center justify-between bg-brand-dark px-4 py-3 text-white">
                             <div className="flex items-center gap-3">
                                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-orange">
@@ -158,6 +184,7 @@ function ShoppingChatbot() {
                             </button>
                         </header>
 
+                        {/* Messages */}
                         <div className="flex-1 space-y-3 overflow-y-auto bg-[#F8F9FB] p-3">
                             {messages.map((item, index) => (
                                 <div
@@ -172,6 +199,7 @@ function ShoppingChatbot() {
                                         {item.text}
                                     </p>
 
+                                    {/* Products */}
                                     {item.products?.length > 0 && (
                                         <div className="mt-2 space-y-2">
                                             {item.products
@@ -186,9 +214,12 @@ function ShoppingChatbot() {
                                                         className="flex items-center gap-2 rounded-lg border border-brand-border p-2 text-brand-dark hover:border-brand-orange"
                                                     >
                                                         {product.imageUrl ? (
-                                                            <img width={160} height={160}
+                                                            <img
+                                                                width={160}
+                                                                height={160}
                                                                 src={product.imageUrl}
                                                                 alt=""
+                                                                loading="lazy"
                                                                 className="h-10 w-10 rounded object-contain"
                                                             />
                                                         ) : (
@@ -204,20 +235,15 @@ function ShoppingChatbot() {
                                                             </span>
 
                                                             <span className="block text-[10px] text-brand-muted">
-                                                                {product.priceStatus ===
-                                                                'TBA'
+                                                                {product.priceStatus === 'TBA'
                                                                     ? 'Price not announced'
-                                                                    : product.currentPrice ==
-                                                                        null
+                                                                    : product.currentPrice == null
                                                                       ? 'Price unavailable'
                                                                       : `৳${Number(
                                                                             product.currentPrice
-                                                                        ).toLocaleString(
-                                                                            'en-BD'
-                                                                        )}`}{' '}
+                                                                        ).toLocaleString('en-BD')}`}{' '}
                                                                 ·{' '}
-                                                                {product.stockQuantity >
-                                                                0
+                                                                {product.stockQuantity > 0
                                                                     ? `${product.stockQuantity} in stock`
                                                                     : 'Out of stock'}
                                                             </span>
@@ -229,6 +255,7 @@ function ShoppingChatbot() {
                                         </div>
                                     )}
 
+                                    {/* Order details */}
                                     {item.order && (
                                         <div className="mt-2 rounded-lg bg-brand-surface p-2 text-[11px]">
                                             <p>
@@ -305,6 +332,7 @@ function ShoppingChatbot() {
                                         </div>
                                     )}
 
+                                    {/* Support ticket */}
                                     {item.ticketId && (
                                         <p className="mt-2 font-bold text-green-700">
                                             Support ticket #{item.ticketId}{' '}
@@ -314,6 +342,7 @@ function ShoppingChatbot() {
                                 </div>
                             ))}
 
+                            {/* Loading */}
                             {loading && (
                                 <div className="mr-auto flex items-center gap-2 rounded-2xl border border-brand-border bg-white px-3 py-2 text-xs text-brand-muted">
                                     <LoaderCircle
@@ -324,6 +353,7 @@ function ShoppingChatbot() {
                                 </div>
                             )}
 
+                            {/* Error */}
                             {error && (
                                 <p
                                     role="alert"
@@ -336,20 +366,28 @@ function ShoppingChatbot() {
                             <div ref={bottomRef} />
                         </div>
 
+                        {/* Input area */}
                         <div className="border-t border-brand-border bg-white p-3">
+                            {/* Order lookup */}
                             {showOrderLookup && (
                                 <div className="mb-2 flex gap-2">
-                                    <input id="shoppingchatbot-enter_your_order_number-1" name="shoppingchatbot_enter_your_order_number_1"
-                                        value={orderNumber ?? ''}
+                                    <input
+                                        id="shoppingchatbot-order-number"
+                                        name="orderNumber"
+                                        type="text"
+                                        autoComplete="off"
+                                        value={orderNumber}
                                         onChange={(e) =>
                                             setOrderNumber(e.target.value)
                                         }
                                         onKeyDown={(e) => {
                                             if (e.key === 'Enter') {
+                                                e.preventDefault();
                                                 lookupOrder();
                                             }
                                         }}
                                         placeholder="Enter your order number"
+                                        aria-label="Enter your order number"
                                         className="min-w-0 flex-1 rounded-lg border border-brand-border px-3 py-2 text-xs outline-none focus:border-brand-orange"
                                     />
 
@@ -368,6 +406,7 @@ function ShoppingChatbot() {
                                 </div>
                             )}
 
+                            {/* Quick actions */}
                             <div className="mb-2 flex flex-wrap gap-2">
                                 <button
                                     type="button"
@@ -406,6 +445,7 @@ function ShoppingChatbot() {
                                 </p>
                             )}
 
+                            {/* Message form */}
                             <form
                                 onSubmit={(e) => {
                                     e.preventDefault();
@@ -413,13 +453,19 @@ function ShoppingChatbot() {
                                 }}
                                 className="flex items-center gap-2"
                             >
-                                <input id="shoppingchatbot-ask_about_products_prices_delivery-2" name="shoppingchatbot_ask_about_products_prices_delivery_2"
-                                    value={message ?? ''}
+                                <input
+                                    ref={messageInputRef}
+                                    id="shoppingchatbot-message"
+                                    name="message"
+                                    type="text"
+                                    autoComplete="off"
+                                    value={message}
                                     onChange={(e) =>
                                         setMessage(e.target.value)
                                     }
                                     placeholder="Ask about products, prices, delivery…"
                                     maxLength={2000}
+                                    aria-label="Ask about products, prices and delivery"
                                     className="min-w-0 flex-1 rounded-xl border border-brand-border px-3 py-2.5 text-xs outline-none focus:border-brand-orange"
                                 />
 
@@ -441,6 +487,7 @@ function ShoppingChatbot() {
                     </section>
                 )}
 
+                {/* Floating chatbot button */}
                 <button
                     type="button"
                     onClick={() => setOpen((value) => !value)}
@@ -449,6 +496,7 @@ function ShoppingChatbot() {
                             ? 'Close shopping assistant'
                             : 'Open shopping assistant'
                     }
+                    aria-expanded={open}
                     className="ml-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-orange text-white shadow-xl transition hover:scale-105 hover:bg-brand-orange-dark"
                 >
                     {open ? <X size={23} /> : <MessageCircle size={24} />}
