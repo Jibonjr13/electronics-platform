@@ -17,7 +17,7 @@ function ListingCard({ listing, saved, onSave, currentUserId, isSelling, onEdit,
         <Link to={`/marketplace/listing/${listing.id}`} className="block" aria-label={`${listing.title}, ${formatPrice(listing.price)}`}>
           <div className="relative aspect-4/3 overflow-hidden bg-[#eceff4]">
             {listing.imageUrl ? (
-              <img src={listing.imageUrl} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+              <img src={listing.imageUrl} alt="" width={640} height={480} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
             ) : (
               <div className="flex h-full items-center justify-center text-[#9aa3b2]"><Package size={40} strokeWidth={1.4} /></div>
             )}

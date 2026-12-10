@@ -29,7 +29,7 @@ export default function ProtectedImage({ src, alt = '', className = '', onLoaded
     return () => { cancelled = true; };
   }, [src, isPrivate]);
 
-  if (!isPrivate) return <img src={src} alt={alt} loading="lazy" className={className} onLoad={onLoaded} />;
+  if (!isPrivate) return <img src={src} alt={alt} width={640} height={480} loading="lazy" decoding="async" className={className} onLoad={onLoaded} />;
   if (state.error) return <span className="flex h-32 w-40 items-center justify-center gap-1 rounded-2xl bg-[#f3f4f6] text-xs text-[#9ca3af]"><ImageOff size={16} aria-hidden="true" /> Image unavailable</span>;
   if (!state.url) return <span className="block h-40 w-40 animate-pulse rounded-2xl bg-[#eceff4]" aria-label="Loading image" />;
   return <img src={state.url} alt={alt} className={className} onLoad={onLoaded} />;

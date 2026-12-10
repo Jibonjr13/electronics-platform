@@ -92,7 +92,7 @@ export default function MapPinSelector({ latitude, longitude, onSelect }) {
         }
       }}>
         {map.tiles.map((tile) => (
-          <img key={tile.key} src={tile.src} alt="" draggable="false" loading="lazy" className="pointer-events-none absolute h-64 w-64 max-w-none select-none" style={{ left: tile.left, top: tile.top }} />
+          <img key={tile.key} src={tile.src} alt="" width={256} height={256} draggable="false" loading="lazy" className="pointer-events-none absolute h-64 w-64 max-w-none select-none" style={{ left: tile.left, top: tile.top }} />
         ))}
         <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full text-[#e11d48] drop-shadow-md">
           <MapPin size={34} fill="#e11d48" stroke="white" strokeWidth={1.8} />

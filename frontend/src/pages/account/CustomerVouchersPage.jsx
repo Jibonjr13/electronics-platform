@@ -137,6 +137,7 @@ function CustomerVouchersPage() {
                   <input
                     id="coupon-code"
                     name="couponCode"
+                    autoComplete="off"
                     value={code}
                     onChange={(event) => setCode(event.target.value)}
                     placeholder="Enter coupon code"
